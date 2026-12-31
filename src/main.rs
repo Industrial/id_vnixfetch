@@ -1,4 +1,4 @@
-//! nixfetch CLI — hash / verify / fetch-url / fetch-git / store-path.
+//! vnixfetch CLI — hash / verify / fetch-url / fetch-git / store-path.
 //!
 //! Exit codes: `0` ok; `1` hash mismatch (and only that); `2` every other failure (io, parse,
 //! http, git, timeouts) and usage errors; `101` defect; `130` Ctrl-C (finalizers run, so a
@@ -10,15 +10,15 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 use id_effect::{Effect, fail};
 
-use nixfetch::{
+use id_vnixfetch::{
   DigestReport, FetchGitReport, FetchUrlReport, InfraError, RetryPolicy, StorePathReport,
   VerifyReport, fetch_git, fetch_url, hash, layer, store_path, verify,
 };
-use nixstore::edge::{CliError, print_line, run_main_coded_by};
+use nixq::edge::{CliError, print_line, run_main_coded_by};
 
 #[derive(Debug, Parser)]
 #[command(
-  name = "nixfetch",
+  name = "vnixfetch",
   about = "Fixed-output fetchers: hash, verify, fetchurl/fetchgit"
 )]
 struct Cli {
@@ -163,7 +163,7 @@ fn run<A: Send + 'static>(
 ) -> ExitCode {
   let program = command
     .flat_map(move |out| match render(&out) {
-      Ok(text) => print_line::<nixstore::InfraError>(text).map_err(InfraError::from),
+      Ok(text) => print_line::<nixq::store::InfraError>(text).map_err(InfraError::from),
       Err(e) => fail(e),
     })
     .map(|()| 0u8)

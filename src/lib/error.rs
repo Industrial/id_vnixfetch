@@ -120,11 +120,11 @@ impl From<nixdrv::ParseError> for InfraError {
   }
 }
 
-/// Failures of the shared edge helpers (`nixstore::edge::print_line` fails with `Io`).
-impl From<nixstore::InfraError> for InfraError {
-  fn from(e: nixstore::InfraError) -> Self {
+/// Failures of the shared edge helpers (`nixq::edge::print_line` fails with `Io`).
+impl From<nixq::store::InfraError> for InfraError {
+  fn from(e: nixq::store::InfraError) -> Self {
     match e {
-      nixstore::InfraError::Io { path, message } => Self::Io { path, message },
+      nixq::store::InfraError::Io { path, message } => Self::Io { path, message },
       other => Self::Render(other.to_string()),
     }
   }
@@ -227,7 +227,7 @@ mod tests {
   fn from_widens_dependency_errors() {
     let pe = nixdrv::ParseError::Eof { offset: 3 };
     assert!(matches!(InfraError::from(pe), InfraError::Parse(_)));
-    let io = InfraError::from(nixstore::InfraError::Io {
+    let io = InfraError::from(nixq::store::InfraError::Io {
       path: "<stdout>".into(),
       message: "broken pipe".into(),
     });

@@ -16,7 +16,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
 use id_effect::{Effect, die, fail, sleep, succeed, suspend};
-use nixstore::edge::from_result;
+use nixq::edge::from_result;
 
 use crate::caps::{FsNode, Git, Http, PathIo};
 use crate::error::InfraError;

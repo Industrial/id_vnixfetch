@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use id_effect::{Effect, HNil, Never, effect, succeed, suspend};
 use nixdrv::DEFAULT_STORE_DIR;
-use nixstore::edge::from_result;
+use nixq::edge::from_result;
 use serde::Serialize;
 
 use crate::caps::{

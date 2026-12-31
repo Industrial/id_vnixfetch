@@ -1,9 +1,9 @@
-//! Pins the `nixfetch` binary's exit codes and stdout across the id_effect 0.13 port.
+//! Pins the `vnixfetch` binary's exit codes and stdout (nixfetch's, before the move).
 //! fetch-url / fetch-git need network or git and stay covered by unit tests.
 
-use bin_contract_support::bin_case;
+mod support;
 
-const BIN: &str = env!("CARGO_BIN_EXE_nixfetch");
+const BIN: &str = env!("CARGO_BIN_EXE_vnixfetch");
 const ZERO_SRI: &str = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
 
 bin_case!(hash_flat, ["hash", "fixtures/flat/hello", "--flat"], stdin: None, exit: 0, golden: true);
