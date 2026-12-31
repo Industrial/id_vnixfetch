@@ -1,0 +1,10 @@
+{
+  "digest": {
+    "hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nix32": "0000000000000000000000000000000000000000000000000000",
+    "sri": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+  },
+  "hash": "dc134r2a48krh9cq4wxfxx7jkflp3sfm",
+  "name": "hello",
+  "path": "/nix/store/dc134r2a48krh9cq4wxfxx7jkflp3sfm-hello"
+}
