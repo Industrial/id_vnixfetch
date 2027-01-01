@@ -41,9 +41,9 @@ id_effect = "=0.13.0"
 # The bin's run edge (`run_main`: Ctrl-C -> 130, defect -> 101).
 id_effect_cli = "=0.13.0"
 # Store paths and Nix's base32; `nixdrv::…` paths as before.
-nixdrv = { package = "id_vdrv", version = "=0.1.1" }
+nixdrv = { package = "id_vdrv", version = "=0.1.2" }
 # The program edge (formerly nixstore's); `nixq::…` paths.
-nixq = { package = "id_vnixq", version = "=0.2.0" }
+nixq = { package = "id_vnixq", version = "=0.2.1" }
 # Async client: it runs as a task on the id_effect (tokio) executor; `reqwest::blocking` would
 # panic inside the runtime and park an executor thread.
 reqwest = { version = "0.12", default-features = false, features = [
