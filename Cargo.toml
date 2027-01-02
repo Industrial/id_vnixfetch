@@ -37,13 +37,13 @@ clap = { version = "4.4", features = ["derive"] }
 hex = "0.4"
 # One id_effect version per build (types do not unify): pinned exactly, like every
 # id_v* crate pins it. The owner's rule (2026-12-31): 0.13 everywhere.
-id_effect = "=0.13.0"
+id_effect = "=0.15.0"
 # The bin's run edge (`run_main`: Ctrl-C -> 130, defect -> 101).
-id_effect_cli = "=0.13.0"
+id_effect_cli = "=0.15.0"
 # Store paths and Nix's base32; `nixdrv::…` paths as before.
-nixdrv = { package = "id_vdrv", version = "=0.1.2" }
+nixdrv = { package = "id_vdrv", version = "=0.1.3" }
 # The program edge (formerly nixstore's); `nixq::…` paths.
-nixq = { package = "id_vnixq", version = "=0.2.1" }
+nixq = { package = "id_vnixq", version = "=0.2.2" }
 # Async client: it runs as a task on the id_effect (tokio) executor; `reqwest::blocking` would
 # panic inside the runtime and park an executor thread.
 reqwest = { version = "0.12", default-features = false, features = [
